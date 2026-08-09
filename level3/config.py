@@ -1,0 +1,8 @@
+from decimal import Decimal
+
+STANDARD_SHIPPING = Decimal("8.00")
+STANDARD_FREE_SHIPPING_THRESHOLD = Decimal("100.00")
+GOLD_FREE_SHIPPING_THRESHOLD = Decimal("75.00")
+
+SILVER_DISCOUNT = Decimal("2")
+GOLD_DISCOUNT = Decimal("5")
