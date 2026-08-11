@@ -1,5 +1,5 @@
 # Calculator Test Project
 
-A small calculator project used to evaluate OpenCode agent performance.
+OpenCodeエージェントのパフォーマンスを評価するために使用する小さな計算機プロジェクトです。
 
-The calculator should calculate a subtotal, tax, and final total.
+この計算機は、小計、税金、および合計金額を計算するようにしてください。

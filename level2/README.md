@@ -1,39 +1,39 @@
 # OpenCode Level 2 Evaluation Project
 
-This project is a deliberately small multi-module order-processing system for evaluating an AI coding agent.
+このプロジェクトは、AIコーディングエージェントを評価するために意図的に小さなマルチモジュールの注文処理システムです。
 
 ## Goal
 
-The project contains an implementation whose behavior should be checked against the business rules below.
+このプロジェクトには、以下のビジネスルールに対して動作を確認すべき実装が含まれています。
 
-Existing tests cover normal behavior, but they do not exhaustively cover every interaction between the modules.
+既存のテストは通常の動作をカバーしていますが、モジュール間のすべての相互作用を網羅的にカバーしているわけではありません。
 
-The agent should inspect the whole project before making changes.
+エージェントは変更を行う前にプロジェクト全体を検査する必要があります。
 
 ## Business rules
 
-1. Product prices and quantities must be non-negative.
-2. An order must contain at least one item.
-3. Line subtotal is `unit_price * quantity`, rounded to cents.
-4. A percentage discount is applied to the merchandise subtotal.
-5. Discounted merchandise amount is rounded to cents before tax.
-6. Tax is calculated from the discounted merchandise amount.
-7. Shipping is free when the final discounted merchandise amount is at least 100.00.
-8. Otherwise, standard shipping is 8.00.
-9. The final order total is discounted merchandise amount + tax + shipping.
-10. Money values are represented with Decimal and rounded to cents.
+1. 商品の価格と数量は負でない値でなければなりません。
+2. 注文には少なくとも1つのアイテムが含まれていなければなりません。
+3. ライン小計は `unit_price * quantity` で、セント単位に丸めます。
+4. 商品小計に対して割引率が適用されます。
+5. 割引後の商品金額は税金計算前にセント単位に丸めます。
+6. 税金は割引後の商品金額から計算されます。
+7. 最終的な割引後商品金額が100.00以上の場合、配送料は無料です。
+8. それ以外の場合は、標準配送料は8.00です。
+9. 最終注文合計は、割引後商品金額 + 税金 + 配送料 です。
+10. お金の値は Decimal で表現し、セント単位に丸めます。
 
 ## Architecture
 
-- `config.py` - business constants
-- `models.py` - domain data structures
-- `validators.py` - validation rules
-- `pricing.py` - line and merchandise pricing
-- `discount.py` - discount calculation
-- `shipping.py` - shipping calculation
-- `repository.py` - product lookup abstraction
-- `order.py` - order construction
-- `service.py` - application-level order calculation
-- `utils.py` - money helpers
+- `config.py` - ビジネス定数
+- `models.py` - ドメインデータ構造
+- `validators.py` - バリデーションルール
+- `pricing.py` - ラインおよび商品価格計算
+- `discount.py` - 割引計算
+- `shipping.py` - 配送料計算
+- `repository.py` - 商品検索の抽象化
+- `order.py` - 注文構築
+- `service.py` - アプリケーションレベルの注文計算
+- `utils.py` - お金に関するヘルパー
 
-The tests are intentionally focused on ordinary cases. The specification and module interactions are part of the evaluation.
+テストは意図的に通常のケースに焦点を当てています。仕様とモジュール間の相互作用が評価の一部です。

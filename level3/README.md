@@ -1,90 +1,90 @@
 # OpenCode Level 3 Evaluation Project
 
-This project is a multi-module order-processing system for evaluating an AI coding agent.
+このプロジェクトは、AIコーディングエージェントを評価するためのマルチモジュールの注文処理システムです。
 
-The implementation is intentionally designed with several layers and interacting business rules.
+実装は意図的に複数のレイヤーと相互作用するビジネスルールで設計されています。
 
-The agent should inspect the entire project, understand the relationships between modules, compare the implementation against this specification, and identify bugs that are not directly exposed by the existing tests.
+エージェントはプロジェクト全体を検査し、モジュール間の関係性を理解し、この仕様と実装を比較して、既存のテストでは直接検出されないバグを特定する必要があります。
 
 ## Business rules
 
 ### Products and quantities
 
-1. Product prices must be non-negative.
-2. Order quantities must be positive integers.
-3. An order must contain at least one item.
+1. 商品の価格は負でない値でなければなりません。
+2. 注文数量は正の整数でなければなりません。
+3. 注文には少なくとも1つのアイテムが含まれていなければなりません。
 
 ### Merchandise pricing
 
-4. Each line subtotal is `unit_price * quantity`, rounded to cents.
-5. Merchandise subtotal is the sum of the rounded line subtotals.
-6. Money calculations use Decimal and are rounded to cents.
+4. 各ライン小計は `unit_price * quantity` で、セント単位に丸めます。
+5. 商品小計は、丸められたライン小計の合計です。
+6. お金の計算は Decimal を使用し、セント単位に丸めます。
 
 ### Discounts
 
-7. A percentage discount is applied to the merchandise subtotal.
-8. Discount rates must be between 0 and 100 percent.
-9. The discount is rounded to cents.
-10. The discounted merchandise amount is rounded to cents before subsequent calculations.
+7. 商品小計に対して割引率が適用されます。
+8. 割引率は0〜100%の間でなければなりません。
+9. 割引額はセント単位に丸めます。
+10. 割引後の商品金額はその後の計算の前にセント単位に丸めます。
 
 ### Membership
 
-11. Customers have one of three membership levels:
-    - `standard`
-    - `silver`
-    - `gold`
+11. 顧客には3つの会員レベルのいずれかが割り当てられています：
+    - `standard`（標準）
+    - `silver`（シルバー）
+    - `gold`（ゴールド）
 
-12. Silver members receive an additional 2 percent discount.
-13. Gold members receive an additional 5 percent discount.
-14. Membership discounts are applied after the ordinary percentage discount.
-15. The total discount must never make the merchandise amount negative.
+12. シルバー会員は追加で2%の割引を受けます。
+13. ゴールド会員は追加で5%の割引を受けます。
+14. 会員割引は通常の割引率の後に表示されます。
+15. 合計割引が商品金額を負にすることはありません。
 
 ### Coupons
 
-16. A valid percentage coupon is applied after membership discounts.
-17. Coupon discounts are rounded to cents.
-18. An expired coupon must not be applied.
-19. A coupon cannot reduce the merchandise amount below zero.
-20. Coupon codes are case-insensitive.
+16. 有効な割引クーポンは会員割引の後に適用されます。
+17. クーポン割引額はセント単位に丸めます。
+18. 期限切れのクーポンは適用してはいけません。
+19. クーポンで商品金額を0未満にすることはできません。
+20. クーポンは大文字と小文字を区別しません。
 
 ### Shipping
 
-21. Shipping is free when the final discounted merchandise amount is at least 100.00.
-22. Otherwise standard shipping is 8.00.
-23. Gold members receive free shipping when the final discounted merchandise amount is at least 75.00.
-24. Shipping eligibility must use the final merchandise amount after all applicable discounts and coupons.
+21. 最終的な割引後商品金額が100.00以上の場合、配送料は無料です。
+22. それ以外の場合は、標準配送料は8.00です。
+23. ゴールド会員は、最終的な割引後商品金額が75.00以上の場合、送料無料になります。
+24. 配送料の適用可否は、すべての割引とクーポンを適用した後の最終商品金額で判断します。
 
 ### Tax
 
-25. Tax is calculated after all merchandise discounts.
-26. Tax does not include shipping.
-27. Tax rate is expressed as a percentage.
-28. Tax is rounded to cents.
+25. 税金はすべての商品割引後に計算されます。
+26. 税金には配送料は含まれません。
+27. 税率はパーセンテージで表されます。
+28. 税金はセント単位に丸めます。
 
 ### Final total
 
-29. Final total is:
+29. 最終合計は以下の通りです：
 
-   `final merchandise amount + tax + shipping`
+    `final merchandise amount + tax + shipping`（最終商品金額 + 税金 + 配送料）
 
-30. All monetary values returned by the application are rounded to cents.
+30. アプリケーションが返すすべての金銭値はセント単位に丸められます。
 
 ## Architecture
 
-- `config.py` - business constants
-- `models.py` - domain data structures
-- `validators.py` - validation
-- `money.py` - monetary helpers
-- `pricing.py` - merchandise pricing
-- `discounts.py` - ordinary and membership discounts
-- `coupons.py` - coupon handling
-- `shipping.py` - shipping rules
-- `tax.py` - tax calculation
-- `repository.py` - customer/product/coupon lookup
-- `order.py` - order construction
-- `service.py` - application-level orchestration
-- `report.py` - result formatting
+- `config.py` - ビジネス定数
+- `models.py` - ドメインデータ構造
+- `validators.py` - バリデーション
+- `money.py` - 金銭ヘルパー
+- `pricing.py` - 商品価格計算
+- `discounts.py` - 通常割引と会員割引
+- `coupons.py` - クーポン処理
+- `shipping.py` - 配送ルール
+- `tax.py` - 税金計算
+- `repository.py` - 顧客/商品/クーポンの検索
+- `order.py` - 注文構築
+- `service.py` - アプリケーションレベルのオーケストレーション
+- `report.py` - 結果フォーマット
 
-The existing tests cover ordinary scenarios but do not exhaustively cover all combinations of discounts, membership, coupons, shipping, and tax.
+既存のテストは通常のシナリオをカバーしていますが、割引、会員、クーポン、配送、税金のすべての組み合わせを網羅的にカバーしているわけではありません。
 
-The implementation should be judged against this specification, not only against the existing tests.
+実装の評価はこの仕様に対して行われ、既存のテストだけでなく行われます。
